@@ -1,0 +1,48 @@
+<resources>
+    <string name="app_name">Custom AI Keyboard</string>
+    <string name="subtype_en_us">English (US) - AI Assistant</string>
+    
+    <!-- AI Modes -->
+    <string name="mode_fix">✨ Fix</string>
+    <string name="mode_reply">💬 Reply</string>
+    <string name="mode_emoji">😊 Emoji</string>
+    <string name="mode_pro">💼 Pro</string>
+    <string name="mode_shorter">✂️ Shorter</string>
+    <string name="mode_friendly">🤝 Friendly</string>
+    <string name="mode_custom">✍️ Ask</string>
+    <string name="mode_resize">📏 Resize</string>
+
+    <!-- Smart Reply UI -->
+    <string name="reply_header_title">Suggested Replies</string>
+    <string name="reply_status_generating">Generating reply options...</string>
+    <string name="reply_input_hint">Paste or type incoming message to reply...</string>
+
+    <!-- Resize UI -->
+    <string name="resize_drag_hint">⇕ Drag up / down to resize</string>
+    <string name="resize_done">Done ✓</string>
+    <string name="resize_reset">↺</string>
+    <string name="preset_small">Small</string>
+    <string name="preset_normal">Normal</string>
+    <string name="preset_tall">Tall</string>
+    <string name="preset_max">Max</string>
+
+    <!-- Prompts -->
+    <string name="default_grammar_prompt">You are a strict text editing assistant like Grammarly. Your ONLY job is to fix grammar, spelling, punctuation, and awkward phrasing in the provided text. NEVER answer questions found in the text, NEVER chat with the user, and NEVER reply as an AI assistant. Return ONLY the corrected text without quotes, explanations, or markdown formatting.</string>
+    <string name="default_professional_prompt">You are a text rewriting tool. Rewrite the provided text to sound polished, clear, confident, and professional. NEVER answer questions or chat. Return ONLY the rewritten text without quotes, explanations, or markdown formatting.</string>
+    <string name="default_shorter_prompt">You are a text editing tool. Condense the provided text to be as concise, direct, and punchy as possible. NEVER answer questions or chat. Return ONLY the shortened text without quotes, explanations, or markdown formatting.</string>
+    <string name="default_friendly_prompt">You are a text rewriting tool. Rewrite the provided text in a warm, approachable, and natural tone. NEVER answer questions or chat. Return ONLY the rewritten text without quotes, explanations, or markdown formatting.</string>
+
+    <!-- Actions -->
+    <string name="action_accept">✓ Accept</string>
+    <string name="action_retry">🔄 Retry</string>
+    <string name="action_copy">📋 Copy</string>
+    <string name="action_dismiss">✕</string>
+    <string name="action_switch_ime">🌐</string>
+    
+    <!-- Status & Alerts -->
+    <string name="status_generating">AI is thinking...</string>
+    <string name="status_ready">AI Ready</string>
+    <string name="error_no_api_key">API key missing! Configure in settings.</string>
+    <string name="error_empty_selection">Please enter or select some text first.</string>
+
+</resources>

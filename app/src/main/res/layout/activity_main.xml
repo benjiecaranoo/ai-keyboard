@@ -1,0 +1,583 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/kb_base_bg"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <!-- App Header -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="✨"
+                android:textSize="28sp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/app_name"
+                    android:textColor="@color/kb_text_primary"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Agnes AI &amp; MiniMax writing companion"
+                    android:textColor="@color/kb_text_secondary"
+                    android:textSize="13sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Section 1: Activation Setup Steps -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:layout_marginBottom="8dp"
+            android:text="KEYBOARD SETUP"
+            android:textColor="@color/kb_text_muted"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_suggestion_card"
+            android:orientation="vertical"
+            android:padding="14dp">
+
+            <Button
+                android:id="@+id/btnEnableKeyboard"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:backgroundTint="@color/kb_key_bg"
+                android:text="1. Enable Keyboard in Settings"
+                android:textColor="@color/kb_text_primary"
+                android:textSize="13sp" />
+
+            <Button
+                android:id="@+id/btnSelectKeyboard"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="8dp"
+                android:backgroundTint="@color/kb_key_bg"
+                android:text="2. Select as Current Keyboard"
+                android:textColor="@color/kb_text_primary"
+                android:textSize="13sp" />
+
+            <TextView
+                android:id="@+id/tvKeyboardStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:gravity="center"
+                android:text="Status: Checking..."
+                android:textColor="@color/kb_accent_amber"
+                android:textSize="12sp" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginTop="12dp"
+                android:layout_marginBottom="12dp"
+                android:background="@color/kb_border" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="💡 Smart Copy Reply: Simply copy any message in any chat app, and your keyboard will automatically display a 💬 Reply banner to generate instant AI replies!"
+                android:textColor="@color/kb_key_accent"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <!-- Section: Floating AI Assistant (Without Keyboard) -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:layout_marginBottom="8dp"
+            android:text="FLOATING AI CHAT ASSISTANT"
+            android:textColor="@color/kb_text_muted"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_suggestion_card"
+            android:orientation="vertical"
+            android:padding="14dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Floating Chat Head Bubble"
+                        android:textColor="@color/kb_text_primary"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="Floats over any chat app. Copy any message and tap the bubble to reply without opening the keyboard."
+                        android:textColor="@color/kb_text_secondary"
+                        android:textSize="11sp" />
+                </LinearLayout>
+
+                <androidx.appcompat.widget.SwitchCompat
+                    android:id="@+id/swFloatingBubble"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvFloatingBubbleStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Status: Disabled"
+                android:textColor="@color/kb_text_muted"
+                android:textSize="11sp" />
+        </LinearLayout>
+
+        <!-- Section: Test Keyboard Field -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:layout_marginBottom="8dp"
+            android:text="TEST KEYBOARD HERE"
+            android:textColor="@color/kb_text_muted"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_suggestion_card"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <EditText
+                android:id="@+id/etTestKeyboard"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:background="@drawable/bg_input_field"
+                android:hint="Tap here to test typing, suggestions, auto-correction..."
+                android:inputType="textCapSentences|textMultiLine"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:textColor="@color/kb_text_primary"
+                android:textColorHint="@color/kb_text_muted"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <!-- Section 2: Keyboard Appearance & Sizing -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:layout_marginBottom="8dp"
+            android:text="KEYBOARD SIZING &amp; HEIGHT"
+            android:textColor="@color/kb_text_muted"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_suggestion_card"
+            android:orientation="vertical"
+            android:padding="14dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Keyboard Height"
+                    android:textColor="@color/kb_text_primary"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvSettingsHeightPercent"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="100% (Normal)"
+                    android:textColor="@color/kb_key_accent"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Adjust keyboard height here or tap 📏 Resize directly on the keyboard."
+                android:textColor="@color/kb_text_secondary"
+                android:textSize="12sp" />
+
+            <!-- Slider / SeekBar -->
+            <SeekBar
+                android:id="@+id/sbKeyboardHeight"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:max="70"
+                android:progress="30"
+                android:progressTint="@color/kb_key_accent"
+                android:thumbTint="@color/kb_key_accent" />
+
+            <!-- Preset buttons -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnSettingSmall"
+                    android:layout_width="0dp"
+                    android:layout_height="36dp"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="4dp"
+                    android:backgroundTint="@color/kb_key_bg"
+                    android:text="Small"
+                    android:textColor="@color/kb_text_primary"
+                    android:textSize="11sp" />
+
+                <Button
+                    android:id="@+id/btnSettingNormal"
+                    android:layout_width="0dp"
+                    android:layout_height="36dp"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="4dp"
+                    android:backgroundTint="@color/kb_key_bg"
+                    android:text="Normal"
+                    android:textColor="@color/kb_text_primary"
+                    android:textSize="11sp" />
+
+                <Button
+                    android:id="@+id/btnSettingTall"
+                    android:layout_width="0dp"
+                    android:layout_height="36dp"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="4dp"
+                    android:backgroundTint="@color/kb_key_bg"
+                    android:text="Tall"
+                    android:textColor="@color/kb_text_primary"
+                    android:textSize="11sp" />
+
+                <Button
+                    android:id="@+id/btnSettingMax"
+                    android:layout_width="0dp"
+                    android:layout_height="36dp"
+                    android:layout_weight="1"
+                    android:backgroundTint="@color/kb_key_bg"
+                    android:text="Max"
+                    android:textColor="@color/kb_text_primary"
+                    android:textSize="11sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Section 3: Corrections & Suggestions (Gboard style) -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:layout_marginBottom="8dp"
+            android:text="TEXT CORRECTIONS &amp; SUGGESTIONS"
+            android:textColor="@color/kb_text_muted"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:id="@+id/btnOpenCorrections"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_suggestion_card"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="✏️"
+                android:textSize="22sp" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Corrections &amp; suggestions"
+                    android:textColor="@color/kb_text_primary"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="Auto-correction, auto-capitalization, spell check, suggestion strip..."
+                    android:textColor="@color/kb_text_secondary"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="›"
+                android:textColor="@color/kb_text_muted"
+                android:textSize="22sp" />
+        </LinearLayout>
+
+        <!-- Section 4: AI Settings -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:layout_marginBottom="8dp"
+            android:text="AI ENGINE CONFIGURATION"
+            android:textColor="@color/kb_text_muted"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_suggestion_card"
+            android:orientation="vertical"
+            android:padding="14dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Active AI Provider"
+                android:textColor="@color/kb_text_secondary"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <Spinner
+                android:id="@+id/spnProvider"
+                android:layout_width="match_parent"
+                android:layout_height="42dp"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/bg_input_field"
+                android:paddingStart="8dp"
+                android:paddingEnd="8dp" />
+
+            <!-- Agnes AI Section -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="Agnes AI API Key"
+                android:textColor="@color/kb_text_secondary"
+                android:textSize="12sp" />
+
+            <EditText
+                android:id="@+id/etAgnesKey"
+                android:layout_width="match_parent"
+                android:layout_height="42dp"
+                android:layout_marginTop="4dp"
+                android:background="@drawable/bg_input_field"
+                android:hint="sk-..."
+                android:inputType="textPassword"
+                android:padding="8dp"
+                android:textColor="@color/kb_text_primary"
+                android:textColorHint="@color/kb_text_muted"
+                android:textSize="13sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="Agnes Model"
+                android:textColor="@color/kb_text_secondary"
+                android:textSize="12sp" />
+
+            <EditText
+                android:id="@+id/etAgnesModel"
+                android:layout_width="match_parent"
+                android:layout_height="42dp"
+                android:layout_marginTop="4dp"
+                android:background="@drawable/bg_input_field"
+                android:text="agnes-3.0-flash"
+                android:inputType="text"
+                android:padding="8dp"
+                android:textColor="@color/kb_text_primary"
+                android:textSize="13sp" />
+
+            <!-- MiniMax Section -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="MiniMax API Key / Token"
+                android:textColor="@color/kb_text_secondary"
+                android:textSize="12sp" />
+
+            <EditText
+                android:id="@+id/etMiniMaxKey"
+                android:layout_width="match_parent"
+                android:layout_height="42dp"
+                android:layout_marginTop="4dp"
+                android:background="@drawable/bg_input_field"
+                android:hint="Bearer Token / API Key"
+                android:inputType="textPassword"
+                android:padding="8dp"
+                android:textColor="@color/kb_text_primary"
+                android:textColorHint="@color/kb_text_muted"
+                android:textSize="13sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="MiniMax Model"
+                android:textColor="@color/kb_text_secondary"
+                android:textSize="12sp" />
+
+            <EditText
+                android:id="@+id/etMiniMaxModel"
+                android:layout_width="match_parent"
+                android:layout_height="42dp"
+                android:layout_marginTop="4dp"
+                android:background="@drawable/bg_input_field"
+                android:text="MiniMax-M2.7-highspeed"
+                android:inputType="text"
+                android:padding="8dp"
+                android:textColor="@color/kb_text_primary"
+                android:textSize="13sp" />
+
+            <!-- System Prompt -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="System Prompt (Grammar Fix Mode)"
+                android:textColor="@color/kb_text_secondary"
+                android:textSize="12sp" />
+
+            <EditText
+                android:id="@+id/etSystemPrompt"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:background="@drawable/bg_input_field"
+                android:gravity="top|start"
+                android:lines="3"
+                android:maxLines="6"
+                android:padding="8dp"
+                android:textColor="@color/kb_text_primary"
+                android:textSize="12sp" />
+
+            <Button
+                android:id="@+id/btnSaveSettings"
+                android:layout_width="match_parent"
+                android:layout_height="46dp"
+                android:layout_marginTop="16dp"
+                android:backgroundTint="@color/kb_key_accent"
+                android:text="Save Settings"
+                android:textColor="@color/kb_key_accent_text"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+
+        <!-- Section 3: Live Interactive Test Pad -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:layout_marginBottom="8dp"
+            android:text="INTERACTIVE TEST SANDBOX"
+            android:textColor="@color/kb_text_muted"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_suggestion_card"
+            android:orientation="vertical"
+            android:padding="14dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Tap below to test your AI keyboard right here:"
+                android:textColor="@color/kb_text_secondary"
+                android:textSize="12sp" />
+
+            <EditText
+                android:id="@+id/etTestInput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_input_field"
+                android:gravity="top|start"
+                android:hint="Type something here (e.g. 'i needs to goes to store') and tap ✨ Fix..."
+                android:lines="4"
+                android:padding="10dp"
+                android:textColor="@color/kb_text_primary"
+                android:textColorHint="@color/kb_text_muted"
+                android:textSize="13sp" />
+
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="24dp" />
+
+    </LinearLayout>
+</ScrollView>

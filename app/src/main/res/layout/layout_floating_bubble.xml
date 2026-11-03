@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/floatingRoot"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content">
+
+    <!-- 1. The Expandable Smart Reply Popup Window -->
+    <LinearLayout
+        android:id="@+id/bubblePopupCard"
+        android:layout_width="320dp"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_floating_dialog"
+        android:elevation="12dp"
+        android:orientation="vertical"
+        android:padding="12dp"
+        android:visibility="gone">
+
+        <!-- Header -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="⚡"
+                android:textSize="16sp" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:layout_weight="1"
+                android:text="Smart Chat Reply"
+                android:textColor="@color/kb_key_accent"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/btnBubblePaste"
+                android:layout_width="wrap_content"
+                android:layout_height="26dp"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/bg_key_accent"
+                android:gravity="center"
+                android:paddingStart="8dp"
+                android:paddingEnd="8dp"
+                android:text="📋 Paste"
+                android:textColor="@color/kb_key_accent_text"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/btnBubbleRefresh"
+                android:layout_width="wrap_content"
+                android:layout_height="26dp"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/bg_keyboard_key"
+                android:gravity="center"
+                android:paddingStart="8dp"
+                android:paddingEnd="8dp"
+                android:text="🔄 Refresh"
+                android:textColor="@color/kb_key_accent"
+                android:textSize="11sp" />
+
+            <TextView
+                android:id="@+id/btnBubbleClose"
+                android:layout_width="26dp"
+                android:layout_height="26dp"
+                android:background="@drawable/bg_keyboard_key"
+                android:gravity="center"
+                android:text="✕"
+                android:textColor="@color/kb_text_secondary"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <!-- Message preview -->
+        <TextView
+            android:id="@+id/tvBubbleTargetMessage"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_suggestion_card"
+            android:ellipsize="end"
+            android:maxLines="3"
+            android:padding="8dp"
+            android:text="Tap [📋 Paste] or copy a chat message..."
+            android:textColor="@color/kb_text_primary"
+            android:textSize="12sp" />
+
+        <!-- Loading indicator -->
+        <LinearLayout
+            android:id="@+id/bubbleLoadingLayout"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:visibility="gone">
+
+            <ProgressBar
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:indeterminateTint="@color/kb_key_accent" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:text="Generating Bisaya/English replies..."
+                android:textColor="@color/kb_text_secondary"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <!-- Container for reply options -->
+        <LinearLayout
+            android:id="@+id/bubbleReplyOptionsContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="vertical" />
+
+        <!-- Bottom prompt hint -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:gravity="center"
+            android:text="💡 Tap any reply to copy and paste into chat"
+            android:textColor="@color/kb_text_muted"
+            android:textSize="10sp" />
+    </LinearLayout>
+
+    <!-- 2. The Draggable Floating Circular Bubble -->
+    <LinearLayout
+        android:id="@+id/bubbleIconContainer"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <FrameLayout
+            android:id="@+id/bubbleIcon"
+            android:layout_width="52dp"
+            android:layout_height="52dp"
+            android:background="@drawable/bg_floating_bubble"
+            android:clickable="true"
+            android:elevation="8dp"
+            android:focusable="true">
+
+            <TextView
+                android:id="@+id/tvBubbleEmoji"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:text="⚡"
+                android:textSize="22sp" />
+
+            <!-- Green dot for new copied message -->
+            <View
+                android:id="@+id/viewBubbleBadge"
+                android:layout_width="10dp"
+                android:layout_height="10dp"
+                android:layout_gravity="top|end"
+                android:layout_marginTop="4dp"
+                android:layout_marginEnd="4dp"
+                android:background="@drawable/bg_circle_dot"
+                android:visibility="gone" />
+        </FrameLayout>
+
+        <!-- Quick 1-tap pill when message is copied -->
+        <TextView
+            android:id="@+id/btnBubbleQuickReply"
+            android:layout_width="wrap_content"
+            android:layout_height="32dp"
+            android:layout_marginStart="6dp"
+            android:background="@drawable/bg_key_accent"
+            android:elevation="8dp"
+            android:gravity="center"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:text="💬 Reply"
+            android:textColor="@color/kb_key_accent_text"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
+
+    </LinearLayout>
+
+</FrameLayout>
